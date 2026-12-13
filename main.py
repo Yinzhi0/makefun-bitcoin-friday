@@ -16,6 +16,8 @@ LINE = (
 # submitted as an entry.
 assert 1 <= len(LINE) <= 160, "line must be 1-160 characters"
 assert LINE.strip(), "line must not be only whitespace"
+# One checkable closing number, no range to hide behind.
+assert "$46,850" in LINE and "Dec 18" in LINE, "line must date its number"
 
 out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 os.makedirs(out, exist_ok=True)
